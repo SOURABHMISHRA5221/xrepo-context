@@ -9,7 +9,7 @@ questions a multi-repo workspace keeps running into:
 It answers them for endpoints that are **assembled at runtime from configuration**
 — the case that defeats scanners which look for endpoint-shaped string literals.
 
-Built as a working prototype in response to
+Built as a working prototype exploring one narrow case raised in
 [GitNexus #2193](https://github.com/abhigyanpatwari/GitNexus/issues/2193)
 (multi-repository workspace support). It is a standalone tool, not a GitNexus
 patch. See [Relationship to GitNexus](#relationship-to-gitnexus).
@@ -300,28 +300,40 @@ than none.
 
 ## Relationship to GitNexus
 
-This does not use, extend, or depend on GitNexus. It was built after measuring
-where GitNexus's existing group mode fell short on a real two-service pair, and
-the measurement is probably more useful than the code:
+This does not use, extend, or depend on GitNexus.
 
-- Its contract extractor found **5 of 152 routes** across the two repositories.
-- It found **zero HTTP consumers**.
-- `crossLinks` was therefore **0** — not because path matching failed, but because
-  neither end of the link was ever extracted.
+GitNexus already ships a **Groups** feature that covers much of what
+[#2193](https://github.com/abhigyanpatwari/GitNexus/issues/2193) asks for:
+cross-repo querying and impact, HTTP route links, package and shared-library
+dependency detection, gRPC/Thrift/topic detection, manual links via group config,
+and MCP access to grouped repositories. This project is not an alternative to
+that, and does not implement most of it — no package dependencies, no gRPC,
+topics, repository classification, or deployment-routing edges.
 
-The lesson generalizes beyond any one tool: **the signal-detection list in
-[#2193](https://github.com/abhigyanpatwari/GitNexus/issues/2193) — OpenAPI files,
-route handlers, package manifests, Helm charts, Compose files — assumes endpoints
-are findable by pattern.** A URL assembled from a config value at runtime is
-findable by none of them. That is the case this prototype targets, and any
-workspace-mode design worth building should decide early whether it intends to
-handle it.
+It exists because of one narrow case that sits underneath all of it. Running
+group mode on a two-service **Go/Echo** pair and reading `contracts.json`
+directly, its contract extractor produced 5 HTTP provider contracts against the
+152 routes those services register, and **zero HTTP consumer contracts**, so
+`crossLinks` was 0. Not a matching failure — neither end of the link was
+extracted. That is one stack and one pair, so read it as a gap for Go/Echo rather
+than a general recall figure.
 
-Against #2193's stated MVP — accept workspace folders, run per-repository
-analysis, preserve boundaries, detect HTTP endpoints, show cross-repo edges with
-evidence — this implements everything except package-dependency detection. It does
-**not** implement repository type classification, Service/Queue/Database node
-types, or deployment-routing edges.
+Underneath that is a problem no amount of manifest scanning solves. Extracting
+service signals from Kubernetes, Helm, or Terraform tells you *where a service
+lives*. Linking a caller to it needs two further steps when the caller looks like
+this:
+
+1. **Substitute the config value into the caller's expression.** The URL exists
+   nowhere as a literal — it is a config field joined to a constant through a
+   helper, with a fallback branch in between.
+2. **Match parameter-aware.** The resulting concrete path
+   (`/en/v1/catalog/featured`) never string-equals the pattern that serves it
+   (`/:tenant/v1/catalog/:catalog_id`), because both variable segments are route
+   parameters.
+
+Perfect infra-signal extraction still leaves that link unmade. Those two steps are
+what this repository implements, and the sample workspace exists so the case can
+be reproduced in a minute.
 
 ---
 
