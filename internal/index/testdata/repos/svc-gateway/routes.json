@@ -1,0 +1,2 @@
+{"repo":"svc-gateway","routes":[
+ {"method":"GET","pattern":"/v1/home","handler_symbol":"routes.Home","file":"main.go","line":10}]}

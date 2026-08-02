@@ -1,0 +1,4 @@
+repo: svc-users
+base_urls: [http://users.internal/]
+values:
+  config.Config.CardsUrl: http://cards.internal/

@@ -1,0 +1,5 @@
+bin/
+edges.json
+*.out
+.DS_Store
+.mcp.json

@@ -1,0 +1,2 @@
+{"repo":"svc-users","routes":[
+ {"method":"GET","pattern":"/v1/user/:user_id","handler_symbol":"routes.User","file":"main.go","line":7}]}

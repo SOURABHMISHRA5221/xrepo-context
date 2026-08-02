@@ -1,0 +1,16 @@
+# Synthetic 3-repo topology used to exercise fan-out and fan-in, which the
+# 2-repo pilot cannot reach:
+#
+#   svc-gateway -> svc-cards      (fan-out: gateway calls two services)
+#   svc-gateway -> svc-users
+#   svc-users   -> svc-cards      (fan-in: two repos call svc-cards)
+repos:
+  - name: svc-gateway
+    path: /nonexistent/svc-gateway
+    manifests: repos/svc-gateway
+  - name: svc-cards
+    path: /nonexistent/svc-cards
+    manifests: repos/svc-cards
+  - name: svc-users
+    path: /nonexistent/svc-users
+    manifests: repos/svc-users

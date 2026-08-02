@@ -1,0 +1,57 @@
+{
+  "repo": "catalog-service",
+  "routes": [
+    {
+      "method": "GET",
+      "pattern": "/health",
+      "handler_symbol": "<inline>",
+      "file": "main.go",
+      "line": 24
+    },
+    {
+      "method": "GET",
+      "pattern": "/:tenant/v1/catalog/:catalog_id",
+      "handler_symbol": "routes.CatalogDetails",
+      "file": "main.go",
+      "line": 31
+    },
+    {
+      "method": "POST",
+      "pattern": "/:tenant/v1/catalog/:catalog_id",
+      "handler_symbol": "routes.CatalogDetails",
+      "file": "main.go",
+      "line": 32,
+      "safe_to_replay": {
+        "required_body": {
+          "include_archived": false,
+          "seen_ids": []
+        },
+        "acknowledged_side_effects": [
+          "example/catalog-service/routes/catalog.go - model.RefreshCatalogCache runs on EVERY request, GET included. Tolerated: it rewrites a cache entry with values derived from the same read, so a replay converges to the state a real call would have left."
+        ],
+        "justification": "CatalogDetails has one conditional write path: it spawns model.SyncSeenItems only when include_archived is true AND seen_ids is non-empty. This tag is scoped to the exact body orders-service's fetchFeaturedFromCatalogAPI sends, which sets include_archived=false and seen_ids=[], so that branch is unreachable for this payload. The tag deliberately does NOT cover the route in general: any other body may reach the write path and must be refused."
+      }
+    },
+    {
+      "method": "POST",
+      "pattern": "/:tenant/v1/catalog/:catalog_id/item/:item_id",
+      "handler_symbol": "routes.UpsertItem",
+      "file": "main.go",
+      "line": 33
+    },
+    {
+      "method": "GET",
+      "pattern": "/v1/inventory/summary",
+      "handler_symbol": "routes.InventorySummary",
+      "file": "main.go",
+      "line": 37
+    },
+    {
+      "method": "GET",
+      "pattern": "/v1/inventory/:sku",
+      "handler_symbol": "routes.InventoryBySKU",
+      "file": "main.go",
+      "line": 38
+    }
+  ]
+}

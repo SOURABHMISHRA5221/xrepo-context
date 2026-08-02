@@ -1,0 +1,23 @@
+{
+  "repo": "orders-service",
+  "dependencies": [
+    {
+      "call_site": {
+        "file": "model/featured.go",
+        "line": 62
+      },
+      "method": "POST",
+      "raw_url_expression": "config.Config.CatalogServiceURL + \"en/v1/catalog/featured\"",
+      "containing_function": "fetchFeaturedFromCatalogAPI",
+      "reachable_from_entry_point": true,
+      "entry_points": [
+        "ListOrders",
+        "ListOrdersV2"
+      ],
+      "request_body": {
+        "include_archived": false,
+        "seen_ids": []
+      }
+    }
+  ]
+}

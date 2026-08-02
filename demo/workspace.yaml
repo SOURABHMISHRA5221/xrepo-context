@@ -1,0 +1,10 @@
+# Demo workspace. Reuses the generated routes.json and dependencies.json
+# (symlinked) but overrides the config maps so both services resolve to a local
+# stub, which is what makes the replay path runnable without a cluster.
+repos:
+  - name: orders-service
+    path: ../example/orders-service
+    manifests: workspace/orders-service
+  - name: catalog-service
+    path: ../example/catalog-service
+    manifests: workspace/catalog-service

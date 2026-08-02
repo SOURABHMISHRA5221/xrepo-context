@@ -1,0 +1,8 @@
+# Demo override: the stub catalog-service listens on 18080 and calls back to the
+# stub orders-service on 18081, preserving the cycle so the traversal's cycle
+# detection is exercised rather than assumed.
+repo: catalog-service
+base_urls:
+  - http://127.0.0.1:18080/
+values:
+  config.Config.OrdersServiceURL: http://127.0.0.1:18081/

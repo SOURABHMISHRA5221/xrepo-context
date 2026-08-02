@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./... -coverprofile=coverage.out
+
+      - name: Coverage
+        run: go tool cover -func=coverage.out | tail -1
+
+      # Config maps are derived from each service's TOML and Kubernetes Service
+      # manifests. This fails rather than rewrites, so an address that moved
+      # surfaces as a build failure instead of a silent commit.
+      - name: Config map drift
+        run: go run ./cmd/syncconfig -check
+
+      # Re-extracts routes and outbound calls from source and compares against
+      # the committed manifests. Also fails on a safe-to-replay tag whose route
+      # no longer exists, since that is a live authorization nobody re-reviewed.
+      - name: Manifest drift
+        run: go run ./cmd/xrepo verify --require-edges 2
+
+      - name: End-to-end demo
+        run: ./demo/run.sh

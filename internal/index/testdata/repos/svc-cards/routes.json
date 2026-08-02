@@ -1,0 +1,2 @@
+{"repo":"svc-cards","routes":[
+ {"method":"GET","pattern":"/v1/card/:card_id","handler_symbol":"routes.Card","file":"main.go","line":5}]}

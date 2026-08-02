@@ -1,0 +1,8 @@
+# Sample production configuration for catalog-service.
+#
+# cmd/syncconfig reads the top-level keys ending in "URL" out of this file to
+# build the workspace config map, so these values are the single source of truth
+# for where catalog-service sends traffic.
+Port = "8080"
+OrdersServiceURL = "http://orders-service-production.production.svc.cluster.local:8080/"
+CacheTTLSeconds = 60

@@ -1,0 +1,21 @@
+# Workspace definition: the repositories analysed together as one system.
+#
+# Each entry points at a checkout plus the two sources the config map is derived
+# from, so no service address is ever typed by hand:
+#
+#   config_file   the service's own config, for the URLs it calls out to
+#   k8s_manifests the service's Kubernetes manifests, for the address it answers on
+repos:
+  - name: orders-service
+    path: ./example/orders-service
+    manifests: workspace/orders-service
+    config_file: config/production.toml
+    k8s_manifests: ./example/deploy/orders-service
+    namespace: production
+
+  - name: catalog-service
+    path: ./example/catalog-service
+    manifests: workspace/catalog-service
+    config_file: config/production.toml
+    k8s_manifests: ./example/deploy/catalog-service
+    namespace: production

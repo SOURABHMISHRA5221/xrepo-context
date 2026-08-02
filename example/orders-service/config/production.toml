@@ -1,0 +1,9 @@
+# Sample production configuration for orders-service.
+#
+# CatalogServiceURL is an internal load-balancer address rather than the cluster
+# DNS name. That mismatch is deliberate: it is why catalog-service has to declare
+# extra_base_urls, since no Kubernetes manifest mentions this address.
+Port = "8080"
+CatalogServiceURL = "http://10.0.0.10/"
+PricingServiceURL = "http://10.0.0.20/"
+MaxOrdersPerPage = 50

@@ -1,0 +1,35 @@
+# Kubernetes Service for orders-service.
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-service-production
+  namespace: production
+spec:
+  type: ClusterIP
+  selector:
+    app: orders-service
+  ports:
+    - name: orders-rest
+      port: 8080
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-service-production
+  namespace: production
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: orders-service
+  template:
+    metadata:
+      labels:
+        app: orders-service
+    spec:
+      containers:
+        - name: orders-service
+          image: registry.example.com/orders-service:latest
+          ports:
+            - containerPort: 8080

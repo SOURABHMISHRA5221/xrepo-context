@@ -1,0 +1,7 @@
+{"repo":"svc-gateway","dependencies":[
+ {"call_site":{"file":"model/home.go","line":20},"method":"GET",
+  "raw_url_expression":"config.Config.CardsUrl + \"v1/card/abc\"",
+  "containing_function":"buildHome","reachable_from_entry_point":true,"entry_points":["Home"]},
+ {"call_site":{"file":"model/home.go","line":31},"method":"GET",
+  "raw_url_expression":"config.Config.UsersUrl + \"v1/user/xyz\"",
+  "containing_function":"buildHome","reachable_from_entry_point":true,"entry_points":["Home"]}]}

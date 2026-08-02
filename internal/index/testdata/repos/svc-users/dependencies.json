@@ -1,0 +1,4 @@
+{"repo":"svc-users","dependencies":[
+ {"call_site":{"file":"model/user.go","line":44},"method":"GET",
+  "raw_url_expression":"config.Config.CardsUrl + \"v1/card/def\"",
+  "containing_function":"enrichUser","reachable_from_entry_point":true,"entry_points":["User"]}]}

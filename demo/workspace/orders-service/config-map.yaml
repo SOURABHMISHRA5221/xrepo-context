@@ -1,0 +1,6 @@
+# Demo override: CatalogServiceURL points at the local stub.
+repo: orders-service
+base_urls:
+  - http://127.0.0.1:18081/
+values:
+  config.Config.CatalogServiceURL: http://127.0.0.1:18080/

@@ -1,0 +1,18 @@
+{
+  "repo": "catalog-service",
+  "dependencies": [
+    {
+      "call_site": {
+        "file": "model/sync.go",
+        "line": 31
+      },
+      "method": "POST",
+      "raw_url_expression": "config.Config.OrdersServiceURL + \"en/v2/orders/ack\"",
+      "containing_function": "SyncSeenItems",
+      "reachable_from_entry_point": true,
+      "entry_points": [
+        "CatalogDetails"
+      ]
+    }
+  ]
+}

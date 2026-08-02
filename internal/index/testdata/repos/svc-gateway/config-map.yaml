@@ -1,0 +1,5 @@
+repo: svc-gateway
+base_urls: [http://gateway.internal/]
+values:
+  config.Config.CardsUrl: http://cards.internal/
+  config.Config.UsersUrl: http://users.internal/

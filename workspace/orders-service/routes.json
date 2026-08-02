@@ -1,0 +1,40 @@
+{
+  "repo": "orders-service",
+  "routes": [
+    {
+      "method": "GET",
+      "pattern": "/health",
+      "handler_symbol": "\u003cinline\u003e",
+      "file": "main.go",
+      "line": 22
+    },
+    {
+      "method": "GET",
+      "pattern": "/:tenant/v1/orders/list",
+      "handler_symbol": "routes.ListOrders",
+      "file": "main.go",
+      "line": 30
+    },
+    {
+      "method": "GET",
+      "pattern": "/:tenant/v1/orders/detail/:order_id",
+      "handler_symbol": "routes.OrderDetail",
+      "file": "main.go",
+      "line": 31
+    },
+    {
+      "method": "GET",
+      "pattern": "/:tenant/v2/orders/list",
+      "handler_symbol": "routes.ListOrdersV2",
+      "file": "main.go",
+      "line": 33
+    },
+    {
+      "method": "POST",
+      "pattern": "/:tenant/v2/orders/ack",
+      "handler_symbol": "routes.AckOrders",
+      "file": "main.go",
+      "line": 37
+    }
+  ]
+}
