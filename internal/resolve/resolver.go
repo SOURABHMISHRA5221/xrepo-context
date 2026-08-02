@@ -1,11 +1,11 @@
 // Package resolve turns raw, config-driven URL expressions into concrete paths and
 // matches them against other repos' registered routes.
 //
-// This is the bridge GitNexus cannot build on its own: its group mode found no
-// links between these repos because neither the outbound call nor the target route
-// exists in its graph, and even with both present the target is registered with
-// parameters (/:tenant/v1/catalog/:catalog_id) that never string-equal the
-// concrete path a caller builds (/en/v1/catalog/featured).
+// This is the step that string matching cannot do. A caller's URL is assembled
+// from a config value at runtime, and the target is registered with path
+// parameters, so the concrete path a caller builds (/en/v1/catalog/featured) never
+// string-equals the pattern that serves it (/:tenant/v1/catalog/:catalog_id) even
+// after the config value is substituted.
 package resolve
 
 import (

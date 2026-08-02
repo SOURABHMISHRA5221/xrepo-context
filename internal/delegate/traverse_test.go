@@ -33,9 +33,10 @@ func newTicket() Ticket {
 	}
 }
 
-// TestCycleDoesNotRunaway is success criterion 3. The two pilot repos genuinely
-// call each other, so this is not a hypothetical: without a visited set the walk
-// would alternate between them until the depth cap, reporting each repo repeatedly.
+// TestCycleDoesNotRunaway covers mutually-calling services, which are ordinary
+// rather than pathological: the sample workspace contains such a pair. Without a
+// visited set the walk would alternate between them until the depth cap, reporting
+// each repository repeatedly.
 func TestCycleDoesNotRunaway(t *testing.T) {
 	src := stubEdges{
 		"orders-service":  {edge("orders-service", "catalog-service")},

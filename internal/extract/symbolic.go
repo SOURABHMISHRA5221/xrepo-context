@@ -97,7 +97,8 @@ const maxReduceDepth = 8
 // reduceURL turns a URL expression into its raw, config-referencing source form.
 //
 // It deliberately stops at config selectors such as config.Config.CatalogServiceURL
-// rather than guessing their value: substituting those is Phase 2's job, driven by
+// rather than guessing their value: substituting those belongs to the resolver,
+// driven by
 // a hand-maintained config-map, so the manifest stays a pure record of the code.
 func (st *symbolTable) reduceURL(e ast.Expr, ctx reduceCtx) string {
 	if e == nil || ctx.depth > maxReduceDepth {

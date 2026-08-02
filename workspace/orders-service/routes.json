@@ -4,7 +4,7 @@
     {
       "method": "GET",
       "pattern": "/health",
-      "handler_symbol": "\u003cinline\u003e",
+      "handler_symbol": "<inline>",
       "file": "main.go",
       "line": 22
     },

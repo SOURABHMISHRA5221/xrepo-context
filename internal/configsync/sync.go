@@ -25,7 +25,8 @@ type Sources struct {
 	SelectorPrefix string
 }
 
-// DefaultSelectorPrefix matches how both pilot repos reference their config.
+// DefaultSelectorPrefix is the common Go convention for a package-level config
+// struct. Override it when a repository reaches its configuration differently.
 const DefaultSelectorPrefix = "config.Config."
 
 // Derive builds a config map from the repo's own TOML and Kubernetes manifests.

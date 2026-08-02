@@ -161,10 +161,10 @@ func harness(t *testing.T, serverURL string, expected, observed string) Input {
 	}
 }
 
-// TestFaultIsolation is success criterion 2: the replay must tell a bug in
-// catalog-service's handler apart from a bug in orders-service's parsing of a correct
-// response. Both directions are asserted, since a tool that always answers
-// "downstream" would pass a one-sided test.
+// TestFaultIsolation asserts the replay tells a bug in the downstream handler
+// apart from a bug in the caller's parsing of a correct response. Both directions
+// are checked, since a tool that always answered "downstream" would pass a
+// one-sided test.
 func TestFaultIsolation(t *testing.T) {
 	tests := []struct {
 		name        string
@@ -263,8 +263,8 @@ func TestRefusedReplayNeverReachesTheNetwork(t *testing.T) {
 	}
 }
 
-// TestMutatingPayloadNeverReachesTheNetwork guards the specific write path this
-// pilot must not trigger.
+// TestMutatingPayloadNeverReachesTheNetwork guards the specific write path that
+// must never be triggered by a replay.
 func TestMutatingPayloadNeverReachesTheNetwork(t *testing.T) {
 	called := false
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

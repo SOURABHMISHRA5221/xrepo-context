@@ -11,7 +11,7 @@ func TestMatchPath(t *testing.T) {
 		bindings map[string]string
 	}{
 		{
-			// The pilot's central case: every variable segment must bind.
+			// The central case: every variable segment must bind.
 			name:     "parameterized route matches the dynamically built path",
 			pattern:  "/:tenant/v1/catalog/:catalog_id",
 			concrete: "/en/v1/catalog/featured",

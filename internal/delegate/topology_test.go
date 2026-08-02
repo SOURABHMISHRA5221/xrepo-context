@@ -6,9 +6,9 @@ import (
 	"github.com/SOURABHMISHRA5221/xrepo-context/internal/manifest"
 )
 
-// The 2-repo pilot has exactly one outbound edge per repo, so the traversal never
-// had to choose. Fan-out breaks that: a repo that calls two other services offers
-// two continuations, and a chain can only follow one.
+// A two-service workspace has one outbound edge per repository, so the traversal
+// never has to choose. Fan-out breaks that: a repository calling two services
+// offers two continuations, and a chain can only follow one.
 //
 // Silently following the first would be the dangerous outcome — an agent would be
 // handed a chain that reads as complete while a second dependency, equally likely
@@ -103,7 +103,7 @@ func TestFanOutWithCycleStillTerminates(t *testing.T) {
 }
 
 // TestUnexploredIsEmptyWhenThereIsNoChoice keeps the field from becoming noise on
-// the linear graphs the pilot actually has.
+// linear graphs, where there is no choice to report.
 func TestUnexploredIsEmptyWhenThereIsNoChoice(t *testing.T) {
 	src := stubEdges{
 		"read":  {edge("read", "cards")},

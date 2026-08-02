@@ -6,8 +6,8 @@ import (
 	"testing"
 )
 
-// The pilot's two repos form a single mutual pair, so the aggregation index has
-// never been asked to hold a repo with two dependents, or a repo with two
+// The sample workspace's two services form a single mutual pair, which never asks
+// the aggregation index to hold a repository with two dependents or two
 // dependencies. These tests run the same code against a synthetic third service.
 const fixtureWorkspace = "testdata/workspace.yaml"
 

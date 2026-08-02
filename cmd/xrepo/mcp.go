@@ -16,10 +16,11 @@ import (
 	"github.com/SOURABHMISHRA5221/xrepo-context/internal/replay"
 )
 
-// The MCP surface is additive: it sits alongside each repo's own GitNexus MCP
-// server rather than replacing it. GitNexus answers deep questions within one
-// repo; these tools answer only which repo owns what, and whether a fault is
-// upstream or downstream of a boundary.
+// The MCP surface is deliberately narrow and additive. It is meant to sit
+// alongside whatever per-repository code intelligence an agent already has, not
+// to replace it: those tools answer questions inside one repository, while these
+// answer only which repository owns what, and which side of a service boundary a
+// fault is on.
 
 const mcpProtocolVersion = "2024-11-05"
 

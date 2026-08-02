@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// realWorkspace points at the pilot's actual registry so these tests exercise the
+// realWorkspace points at the committed workspace so these tests exercise the
 // generated manifests rather than a fixture that could drift from them.
 const realWorkspace = "../../workspace.yaml"
 
@@ -32,7 +32,7 @@ func TestOwnerOfRoute(t *testing.T) {
 		wantCount   int
 	}{
 		{
-			// The whole point of the pilot: a concrete, dynamically built URL
+			// The whole point of the tool: a concrete, dynamically built URL
 			// resolves to the parameterized route that serves it.
 			name:        "full URL with parameterized target",
 			route:       "http://10.0.0.10/en/v1/catalog/featured",
@@ -148,7 +148,7 @@ func TestRefreshIsContentAddressed(t *testing.T) {
 	}
 
 	// A real content change must trigger one. Restored via t.Cleanup so a
-	// failure part-way through cannot leave the pilot's manifests modified.
+	// failure part-way through cannot leave the committed manifests modified.
 	t.Cleanup(func() { _ = os.WriteFile(path, original, 0o644) })
 
 	var doc map[string]any

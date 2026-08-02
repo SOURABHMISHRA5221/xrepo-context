@@ -28,8 +28,8 @@ var requestConstructors = map[string]requestConstructor{
 
 // Dependencies extracts every outbound HTTP call the repo makes.
 //
-// GitNexus records no FETCHES edges for these repos, so call sites are found by
-// walking the AST for request constructors and reducing their URL argument.
+// Call sites are found by walking the AST for request constructors and reducing
+// their URL argument to the raw, config-referencing expression it denotes.
 func Dependencies(repo *ParsedRepo, routes []manifest.Route) []manifest.Dependency {
 	st := newSymbolTable(repo)
 	graph := buildCallGraph(repo)

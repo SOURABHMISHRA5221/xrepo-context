@@ -133,7 +133,7 @@ spec:
 
 // TestDerivePreservesHandMaintainedAliases is the property that makes regeneration
 // safe: catalog-service is reached at an internal IP that no manifest declares, and
-// losing it would silently stop resolving the pilot's central edge.
+// losing it would silently stop resolving the workspace's central edge.
 func TestDerivePreservesHandMaintainedAliases(t *testing.T) {
 	repoRoot := t.TempDir()
 	writeFile(t, repoRoot, "config/production.toml", "OrdersServiceURL = \"http://read.internal:8080/\"\n")

@@ -25,8 +25,8 @@ const serviceURLSuffix = "url"
 // TopLevelStrings reads the string values declared before a TOML file's first
 // [section] header.
 //
-// Only top-level keys are read. The service URLs in both pilot repos are declared
-// there, and section-scoped keys can repeat names that would otherwise collide.
+// Only top-level keys are read. Service URLs are conventionally declared there,
+// and section-scoped keys can repeat names that would otherwise collide.
 func TopLevelStrings(path string) (map[string]string, error) {
 	file, err := os.Open(path)
 	if err != nil {

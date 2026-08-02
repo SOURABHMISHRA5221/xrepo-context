@@ -31,13 +31,13 @@ func realEdges(t *testing.T) []manifest.ResolvedEdge {
 	return resolve.Resolve(repos)
 }
 
-// TestValidationGate is the pass/fail test for the whole resolver, per the pilot
-// brief: Phase 2 is not done until this edge resolves.
+// TestValidationGate is the pass/fail test for the whole resolver. It runs
+// against the sample workspace's generated manifests, so it fails if either the
+// extractor or the resolver stops producing the edge end to end.
 //
 // orders-service builds its URL as config.Config.CatalogServiceURL +
-// "en/v1/catalog/featured", which is why GitNexus's group mode cannot link it —
-// the concrete path never string-equals catalog-service's registered
-// /:tenant/v1/catalog/:catalog_id.
+// "en/v1/catalog/featured", so the concrete path never string-equals
+// catalog-service's registered /:tenant/v1/catalog/:catalog_id.
 func TestValidationGate(t *testing.T) {
 	edges := realEdges(t)
 
@@ -79,7 +79,8 @@ func TestValidationGate(t *testing.T) {
 }
 
 // TestGateEdgeIsGroundedInSource guards the extractor half of the gate: the raw
-// expression must survive as written, since that is what Phase 2 substitutes into.
+// expression must survive as written, since that is what the resolver substitutes
+// config values into.
 func TestGateEdgeIsGroundedInSource(t *testing.T) {
 	reg, err := index.LoadWorkspace(workspacePath(t))
 	if err != nil {

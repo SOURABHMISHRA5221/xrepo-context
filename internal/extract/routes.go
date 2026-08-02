@@ -17,9 +17,8 @@ var httpVerbs = map[string]bool{
 
 // Routes extracts every HTTP route the parsed repo registers.
 //
-// GitNexus produces no Route nodes for these Echo/Go services (confirmed: zero
-// Route nodes and zero HANDLES_ROUTE edges on both indexed repos), so this walks
-// the AST directly rather than reading the graph.
+// Registration calls are recognised structurally rather than by pattern, so a
+// route declared through a group prefix resolves to its full path.
 func Routes(pkgs *ParsedRepo) []manifest.Route {
 	var out []manifest.Route
 	for _, f := range pkgs.Files {

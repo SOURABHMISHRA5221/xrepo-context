@@ -16,7 +16,7 @@ const unknownSegment = "__xrepo_unknown__"
 // MatchPath reports whether a concrete path satisfies a route pattern, and returns
 // the binding of each pattern parameter to the concrete segment that filled it.
 //
-// Literal equality is not enough for this pilot: orders-service requests
+// Literal equality is not enough. A caller requests
 // /en/v1/catalog/featured while catalog-service registers
 // /:tenant/v1/catalog/:catalog_id, so both variable segments must bind.
 func MatchPath(pattern, concrete string) (map[string]string, bool) {

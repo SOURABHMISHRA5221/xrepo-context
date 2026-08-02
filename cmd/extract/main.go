@@ -1,11 +1,14 @@
-// Command extract builds a repo's routes.json and dependencies.json from source.
+// Command extract builds a repository's routes.json and dependencies.json by
+// parsing its Go source.
 //
-// This exists because GitNexus's Route/FETCHES extraction produces nothing for
-// these Echo/Go services — confirmed against both indexed repos, which report
-// zero Route nodes and zero HANDLES_ROUTE or FETCHES edges.
+// Extraction is AST-based rather than pattern-based. An outbound call's URL is
+// frequently not a literal anywhere in the file: it is a config field joined to a
+// constant through a helper, and recovering the expression it actually denotes
+// needs the syntax tree, not a regular expression.
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -103,9 +106,16 @@ func carryOverReplayTags(path string, routes []manifest.Route) []manifest.Route 
 }
 
 func writeJSON(path string, v any) error {
-	data, err := json.MarshalIndent(v, "", "  ")
-	if err != nil {
+	// HTML escaping is disabled deliberately. These manifests are committed and
+	// diffed by humans; encoding "<inline>" as "<inline>" makes review
+	// harder and means a file written by any other tool differs from one written
+	// here, showing up as spurious drift.
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(v); err != nil {
 		return fmt.Errorf("encoding %s: %w", path, err)
 	}
-	return os.WriteFile(path, append(data, '\n'), 0o644)
+	return os.WriteFile(path, buf.Bytes(), 0o644)
 }
